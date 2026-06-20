@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Draw — A Sketchbook for Beginners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EE;
+    --paper-line:#E7DFCB;
+    --ink:#1A1A1A;
+    --ink-soft:#4a463f;
+    --hibiscus:#E0562F;
+    --palm:#1F7A5C;
+    --sketchbook-blue:#2456A6;
+    --sun:#D9A23B;
+    --paper-raised:#FFFFFF;
+    --max-w: 1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* paper grid texture */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 28px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ============ NAV ============ */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(251,247,238,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom:1.5px solid var(--ink);
+  }
+  .nav-inner{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.15rem;
+  }
+  .brand svg{width:30px;height:30px;flex-shrink:0;}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-size:0.85rem;
+    font-weight:600;
+  }
+  .nav-links a{
+    text-decoration:none;
+    position:relative;
+    padding-bottom:3px;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-2px;
+    height:2px;
+    background:var(--hibiscus);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  @media (max-width: 700px){
+    .nav-links{display:none;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding:88px 0 70px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:50px;
+    align-items:center;
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:36px;}
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.78rem;
+    color:var(--palm);
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--hibiscus);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.4rem);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--hibiscus);
+    font-weight:500;
+  }
+  .hero p.lead{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:480px;
+    line-height:1.6;
+    margin-bottom:30px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 24px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:0.92rem;
+    text-decoration:none;
+    border:1.5px solid var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 var(--hibiscus);
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-secondary:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+
+  /* signature sketch element */
+  .sketch-stage{
+    position:relative;
+    aspect-ratio:1/1;
+    background:var(--paper-raised);
+    border:1.5px solid var(--ink);
+    border-radius:4px;
+    box-shadow:8px 8px 0 rgba(26,26,26,0.08);
+  }
+  .sketch-stage svg{width:100%;height:100%;display:block;}
+  .sketch-caption{
+    position:absolute;
+    bottom:-14px;
+    right:14px;
+    background:var(--sun);
+    border:1.5px solid var(--ink);
+    padding:5px 12px;
+    font-size:0.7rem;
+    border-radius:2px;
+  }
+
+  .sketch-line{
+    fill:none;
+    stroke:var(--ink);
+    stroke-width:2.4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset:0;
+  }
+
+  /* ============ SECTION SHELL ============ */
+  section{
+    padding:70px 0;
+    position:relative;
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:46px;
+    border-bottom:1.5px solid var(--ink);
+    padding-bottom:20px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
+  }
+  .section-head .tag{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    max-width:280px;
+    text-align:right;
+    line-height:1.5;
+  }
+  @media (max-width:700px){
+    .section-head{flex-direction:column; align-items:flex-start;}
+    .section-head .tag{text-align:left;}
+  }
+
+  /* ============ MATERIALS ============ */
+  .materials-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--ink);
+    border:1.5px solid var(--ink);
+  }
+  @media (max-width:760px){
+    .materials-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  .material{
+    background:var(--paper-raised);
+    padding:28px 22px;
+  }
+  .material .icon{
+    width:38px;height:38px;
+    margin-bottom:16px;
+    color:var(--hibiscus);
+  }
+  .material h3{
+    font-size:1.02rem;
+    margin-bottom:6px;
+  }
+  .material p{
+    font-size:0.86rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+    margin:0;
+  }
+
+  /* ============ LESSONS (sketchbook pages) ============ */
+  .lessons{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .lesson{
+    display:grid;
+    grid-template-columns: 90px 1fr 1fr;
+    gap:36px;
+    padding:42px 0;
+    border-bottom:1.5px dashed var(--paper-line);
+    align-items:start;
+  }
+  .lesson:last-child{border-bottom:none;}
+  @media (max-width:860px){
+    .lesson{grid-template-columns:1fr; gap:18px;}
+    .lesson .lesson-num{flex-direction:row; gap:10px;}
+  }
+  .lesson-num{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .lesson-num .page{
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;
+    font-weight:300;
+    color:var(--paper-line);
+    line-height:1;
+  }
+  .lesson-num .label{
+    font-size:0.62rem;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .lesson-body h3{
+    font-size:1.4rem;
+    margin-bottom:10px;
+  }
+  .lesson-body p{
+    color:var(--ink-soft);
+    line-height:1.65;
+    font-size:0.95rem;
+    margin:0 0 14px;
+  }
+  .lesson-body ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--ink-soft);
+    font-size:0.9rem;
+    line-height:1.7;
+  }
+  .lesson-visual{
+    background:var(--paper-raised);
+    border:1.5px solid var(--ink);
+    border-radius:4px;
+    aspect-ratio: 4/3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .lesson-visual svg{width:82%;height:82%;}
+
+  /* ============ VIDEO / CONTEXT SECTION ============ */
+  .context{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:6px;
+    padding:54px;
+    margin-top:10px;
+  }
+  @media (max-width:700px){
+    .context{padding:34px 24px;}
+  }
+  .context-grid{
+    display:grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap:46px;
+    align-items:center;
+  }
+  @media (max-width:860px){
+    .context-grid{grid-template-columns:1fr;}
+  }
+  .context .eyebrow{color:var(--sun);}
+  .context h2{
+    color:var(--paper);
+    font-size:clamp(1.7rem,3vw,2.2rem);
+    margin-bottom:16px;
+    line-height:1.15;
+  }
+  .context p{
+    color:#cfc9ba;
+    line-height:1.65;
+    font-size:0.96rem;
+    margin-bottom:14px;
+  }
+  .context-note{
+    border-left:2px solid var(--hibiscus);
+    padding-left:14px;
+    font-size:0.82rem;
+    color:#a8a294;
+    margin-top:20px;
+    line-height:1.6;
+  }
+  video{
+    width:100%;
+    display:block;
+    border-radius:4px;
+    border:1.5px solid #3a3833;
+    background:#000;
+  }
+  .video-frame{
+    position:relative;
+  }
+  .video-frame .corner-tag{
+    position:absolute;
+    top:-12px;
+    left:18px;
+    background:var(--hibiscus);
+    color:var(--paper);
+    font-size:0.68rem;
+    padding:5px 12px;
+    border-radius:2px;
+    z-index:2;
+  }
+
+  /* ============ PRACTICE CTA ============ */
+  .practice{
+    text-align:center;
+    padding:90px 0 100px;
+  }
+  .practice h2{
+    font-size:clamp(2rem,4vw,3rem);
+    max-width:680px;
+    margin:0 auto 20px;
+    line-height:1.15;
+  }
+  .practice p{
+    color:var(--ink-soft);
+    max-width:520px;
+    margin:0 auto 32px;
+    line-height:1.6;
+  }
+
+  footer{
+    border-top:1.5px solid var(--ink);
+    padding:32px 0 40px;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 21l4.5-1.2L19.8 7.5a1.5 1.5 0 000-2.1l-1.2-1.2a1.5 1.5 0 00-2.1 0L4.2 16.5 3 21z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 6l2.5 2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+      Sketchbook
+    </div>
+    <div class="nav-links">
+      <a href="#materials">Materials</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#context">Caribbean&nbsp;Art</a>
+      <a href="#practice">Practice</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span class="mono">A field guide for first lines</span></div>
+      <h1>Learn to draw,<br>one <em>honest line</em><br>at a time.</h1>
+      <p class="lead">Forget talent. Drawing is a sequence of small, repeatable decisions — where a line starts, how hard you press, when to stop. This page walks through that sequence, page by page, like a sketchbook.</p>
+      <div class="hero-ctas">
+        <a href="#lessons" class="btn btn-primary">Start the lessons →</a>
+        <a href="#context" class="btn btn-secondary">Watch the video</a>
+      </div>
+    </div>
+
+    <div class="sketch-stage">
+      <svg id="hero-svg" viewBox="0 0 400 400">
+        <!-- cube under construction, builds in via JS -->
+        <path class="sketch-line" id="l1" d="M90 270 L200 320 L310 270" />
+        <path class="sketch-line" id="l2" d="M90 270 L90 150 L200 200 L200 320" />
+        <path class="sketch-line" id="l3" d="M200 200 L310 150 L310 270" />
+        <path class="sketch-line" id="l4" d="M90 150 L200 100 L310 150" />
+        <path class="sketch-line" id="l5" d="M200 100 L200 200" />
+        <path class="sketch-line" id="g1" d="M60 330 Q200 360 340 330" stroke="#E0562F" />
+        <path class="sketch-line" id="g2" d="M340 130 L355 110 M340 130 L325 112 M340 130 L340 105" stroke="#1F7A5C"/>
+      </svg>
+      <div class="sketch-caption mono">fig. 01 — form in 3 lines</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="materials">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What's on the table</h2>
+        <div class="tag">No expensive kit required. Four things get you through every lesson on this page.</div>
+      </div>
+      <div class="materials-grid">
+        <div class="material">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 21l4.5-1.2L19.8 7.5a1.5 1.5 0 000-2.1l-1.2-1.2a1.5 1.5 0 00-2.1 0L4.2 16.5 3 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <h3>A soft pencil</h3>
+          <p>2B or softer. It moves easily and forgives light, searching lines — exactly what early shapes need.</p>
+        </div>
+        <div class="material">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <h3>Any paper</h3>
+          <p>Printer paper is fine. Save good paper for after you've found the line you meant to make.</p>
+        </div>
+        <div class="material">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3a4 4 0 014 4c0 2-2 3-2 6H10c0-3-2-4-2-6a4 4 0 014-4z" stroke="currentColor" stroke-width="1.5"/><path d="M9 17h6M10 20h4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <h3>An eraser you barely use</h3>
+          <p>Erasing too early teaches your hand to hesitate. Save it for cleanup, not correction.</p>
+        </div>
+        <div class="material">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <h3>15 minutes</h3>
+          <p>Every lesson below fits in one sitting. Speed comes later — right now you're building a vocabulary.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five pages to a first drawing</h2>
+        <div class="tag">Work through these in order — each one is the foundation for the next.</div>
+      </div>
+
+      <div class="lessons">
+
+        <div class="lesson">
+          <div class="lesson-num"><div class="page">01</div><div class="label mono">Foundation</div></div>
+          <div class="lesson-body">
+            <h3>See in shapes, not outlines</h3>
+            <p>Before you draw an object, draw its shadow. Squint at what you're looking at until the details blur and only a silhouette is left — that's the shape you draw first.</p>
+            <ul>
+              <li>Reduce any object to a circle, square, or triangle</li>
+              <li>Draw it lightly — this is scaffolding, not the final line</li>
+              <li>Check proportions before adding a single detail</li>
+            </ul>
+          </div>
+          <div class="lesson-visual">
+            <svg viewBox="0 0 200 150">
+              <circle cx="60" cy="75" r="38" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+              <rect x="115" y="42" width="62" height="62" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+              <polygon points="60,30 90,90 30,90" fill="none" stroke="#E0562F" stroke-width="2" transform="translate(75,0) scale(0.001)" opacity="0"/>
+              <text x="100" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#4a463f">CIRCLE → SQUARE → FORM</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-num"><div class="page">02</div><div class="label mono">Structure</div></div>
+          <div class="lesson-body">
+            <h3>Give the shape a skeleton</h3>
+            <p>Flat shapes turn into solid forms when you add an axis line through the middle — it's the same trick figure artists use to pose a body before clothing it.</p>
+            <ul>
+              <li>Draw a centerline through your shape to mark direction</li>
+              <li>Add cross-contour lines to suggest curvature</li>
+              <li>Keep pressure light; you'll draw over most of this</li>
+            </ul>
+          </div>
+          <div class="lesson-visual">
+            <svg viewBox="0 0 200 150">
+              <ellipse cx="100" cy="75" rx="55" ry="32" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+              <path d="M45 75 Q100 55 155 75" fill="none" stroke="#2456A6" stroke-width="1.6"/>
+              <path d="M45 75 Q100 95 155 75" fill="none" stroke="#2456A6" stroke-width="1.6"/>
+              <line x1="100" y1="43" x2="100" y2="107" stroke="#E0562F" stroke-width="1.6" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-num"><div class="page">03</div><div class="label mono">Line weight</div></div>
+          <div class="lesson-body">
+            <h3>Not every line is equal</h3>
+            <p>A single weight of line flattens a drawing. Press harder where a form turns away from light, where one object overlaps another, or where you want the eye to stop.</p>
+            <ul>
+              <li>Thick lines for edges nearest the viewer</li>
+              <li>Thin lines for edges that recede</li>
+              <li>Vary pressure within a single stroke, not just between strokes</li>
+            </ul>
+          </div>
+          <div class="lesson-visual">
+            <svg viewBox="0 0 200 150">
+              <path d="M40 100 Q100 30 160 100" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+              <path d="M40 110 Q100 50 160 110" fill="none" stroke="#1A1A1A" stroke-width="3.5"/>
+              <path d="M30 120 L170 120" stroke="#1A1A1A" stroke-width="0.6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-num"><div class="page">04</div><div class="label mono">Shading</div></div>
+          <div class="lesson-body">
+            <h3>Light decides the form</h3>
+            <p>Pick one light source and commit to it. Everything facing that source stays light; everything turning away gets darker, gradually — shading is a gradient, not a patch.</p>
+            <ul>
+              <li>Hatch in one consistent direction first</li>
+              <li>Layer a second pass only in the darkest areas</li>
+              <li>Leave the brightest point of the object untouched</li>
+            </ul>
+          </div>
+          <div class="lesson-visual">
+            <svg viewBox="0 0 200 150">
+              <circle cx="100" cy="75" r="45" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+              <g stroke="#1A1A1A" stroke-width="0.9" opacity="0.75">
+                <line x1="120" y1="45" x2="138" y2="60"/>
+                <line x1="128" y1="55" x2="142" y2="72"/>
+                <line x1="132" y1="68" x2="143" y2="86"/>
+                <line x1="128" y1="82" x2="138" y2="98"/>
+                <line x1="118" y1="95" x2="128" y2="108"/>
+                <line x1="105" y1="103" x2="112" y2="116"/>
+              </g>
+              <circle cx="78" cy="58" r="7" fill="#FBF7EE" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <div class="lesson-num"><div class="page">05</div><div class="label mono">Composition</div></div>
+          <div class="lesson-body">
+            <h3>Decide where the eye lands first</h3>
+            <p>A drawing is a path for the eye, not just a recorded object. Place your subject off-center, give it room to "look" or "move" into, and let one area stay quiet so another can be loud.</p>
+            <ul>
+              <li>Avoid dead center — try a third of the way in</li>
+              <li>Leave negative space deliberately, not by accident</li>
+              <li>One focal point only; everything else supports it</li>
+            </ul>
+          </div>
+          <div class="lesson-visual">
+            <svg viewBox="0 0 200 150">
+              <rect x="6" y="6" width="188" height="138" fill="none" stroke="#1A1A1A" stroke-width="1.4"/>
+              <line x1="68" y1="6" x2="68" y2="144" stroke="#4a463f" stroke-width="0.5" stroke-dasharray="3 4"/>
+              <line x1="132" y1="6" x2="132" y2="144" stroke="#4a463f" stroke-width="0.5" stroke-dasharray="3 4"/>
+              <line x1="6" y1="54" x2="194" y2="54" stroke="#4a463f" stroke-width="0.5" stroke-dasharray="3 4"/>
+              <line x1="6" y1="98" x2="194" y2="98" stroke="#4a463f" stroke-width="0.5" stroke-dasharray="3 4"/>
+              <circle cx="68" cy="54" r="9" fill="#E0562F"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="context">
+    <div class="wrap">
+      <div class="context">
+        <div class="context-grid">
+          <div>
+            <div class="eyebrow mono"><span class="dot" style="background:var(--sun)"></span>Where this can lead</div>
+            <h2>From sketchbook habit to a real qualification</h2>
+            <p>The five pages above are the fundamentals underneath nearly every formal art programme — including the one explained in this video, an overview of the <strong>CAPE Art &amp; Design</strong> syllabus used across the Caribbean.</p>
+            <p>It's not a drawing tutorial — it covers what the course involves, how it's structured, and what students work toward. Useful context if you're curious where these basic skills eventually point.</p>
+            <div class="context-note">Video supplied by the user: "Caribbean Art &amp; Design" — a syllabus/programme overview, included here for context rather than as a drawing demonstration.</div>
+          </div>
+          <div class="video-frame">
+            <div class="corner-tag mono">Caribbean Art &amp; Design</div>
+            <video controls preload="metadata" poster="video-thumb.jpg">
+              <source src="caribbean-art-design.mp4" type="video/mp4">
+              Your browser doesn't support embedded video. You can download the file directly instead.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" class="practice">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;"><span class="dot"></span><span class="mono">Page six is blank on purpose</span></div>
+      <h2>The only thing left is to put pencil to paper.</h2>
+      <p>Pick one object within arm's reach. Run it through the five pages above, start to finish. Then do it again tomorrow with something else.</p>
+      <a href="#lessons" class="btn btn-primary">Back to page one ↑</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Sketchbook — a field guide for first lines</span>
+    <span class="mono">Five lessons · One habit</span>
+  </div>
+</footer>
+
+<script>
+  // Animate the hero cube lines drawing themselves in sequence
+  (function(){
+    const ids = ['l1','l2','l3','l4','l5','g1','g2'];
+    const paths = ids.map(id => document.getElementById(id)).filter(Boolean);
+    paths.forEach((p, i) => {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      p.style.transition = 'none';
+    });
+    requestAnimationFrame(() => {
+      paths.forEach((p, i) => {
+        const len = p.getTotalLength();
+        p.style.transition = `stroke-dashoffset 0.7s ease ${i * 0.35 + 0.2}s`;
+        p.style.strokeDashoffset = 0;
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
